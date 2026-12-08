@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>DeepResearchtoWord</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <rect width="24" height="24" rx="6" fill="#1A73E8"/>
+            <path d="M7 6.5h6.5L17 10v7.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="#fff" fill-opacity="0.95"/>
+            <path d="M8.5 11.5h1.2l.8 3.2.9-3.2h1.1l.9 3.2.8-3.2h1.2l-1.4 5h-1.2l-.9-3.1-.9 3.1H9.9l-1.4-5z" fill="#1A73E8"/>
+          </svg>
+        </div>
+        <div>
+          <h1>DeepResearchtoWord</h1>
+          <span class="badge-local">100% 本地免费</span>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="quick-tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>一键导出</span>
+        </button>
+        <button class="tab-btn" data-tab="settings-tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>排版设置</span>
+        </button>
+        <button class="tab-btn" data-tab="manual-tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          <span>手动转换</span>
+        </button>
+        <button class="tab-btn" data-tab="formula-tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4H6l6 8-6 8h12"/></svg>
+          <span>公式复制</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- Tab 1: Quick Export -->
+      <section class="tab-panel active" id="quick-tab">
+        <h2>当前页面快速导出</h2>
+        <p class="desc">无需经过卡顿的 Google Docs 或付费服务器，直接在浏览器本地生成原生 Word (.docx)。</p>
+
+        <div class="status-card" id="pageStatusCard">
+          <div class="status-dot" id="statusDot"></div>
+          <div class="status-info">
+            <div class="status-title" id="statusTitle">正在检测当前标签页...</div>
+            <div class="status-sub" id="statusSub">请保持在 gemini.google.com 页面</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="quickStylePreset">Word 排版风格</label>
+          <select id="quickStylePreset">
+            <option value="gemini">Gemini 现代报告（还原 Gemini 简洁展示样式）</option>
+            <option value="academic">学术论文风格（黑白紧凑表格）</option>
+            <option value="business">经典商务报告（深蓝商务表头）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quickFontFamily">全文统一字体（中英/表格/列表一致）</label>
+          <select id="quickFontFamily">
+            <option value="yahei">微软雅黑（统一中英文，推荐）</option>
+            <option value="dengxian">等线（Word 现代默认）</option>
+            <option value="songti">宋体 + Times New Roman（学术/公文）</option>
+            <option value="fangsong">仿宋 + Times New Roman</option>
+            <option value="kaiti">楷体 + Times New Roman</option>
+            <option value="auto">跟随排版风格默认</option>
+          </select>
+        </div>
+
+        <div class="action-stack">
+          <button id="btnExportCanvasWord" class="btn btn-primary" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M7,12H9L10,16.5L11.2,12H12.8L14,16.5L15,12H17L15,19H13.2L12,14.5L10.8,19H9L7,12Z"/></svg>
+            <span>导出 Deep Research / Canvas 为 Word (.docx)</span>
+          </button>
+
+          <button id="btnExportCanvasMd" class="btn btn-secondary" disabled>
+            <span>导出 Deep Research / Canvas 为 Markdown (.md)</span>
+          </button>
+
+          <div class="divider-line"><span>普通对话导出</span></div>
+
+          <div class="btn-row">
+            <button id="btnSelectChatWord" class="btn btn-secondary" disabled>勾选导出 Word</button>
+            <button id="btnExportAllChatWord" class="btn btn-secondary" disabled>全部导出 Word</button>
+          </div>
+          <div class="btn-row">
+            <button id="btnSelectChatMd" class="btn btn-secondary" disabled>勾选导出 MD</button>
+            <button id="btnExportAllChatMd" class="btn btn-secondary" disabled>全部导出 MD</button>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <strong>提示：</strong>打开 Deep Research 报告后，工具栏中会直接并排出现「导出 Word」与「导出 MD」直达按钮，直接按当前展示原样本地导出。
+        </div>
+      </section>
+
+      <!-- Tab 2: Document & Gemini Settings -->
+      <section class="tab-panel" id="settings-tab">
+        <h2>文档与 Gemini 导出设置</h2>
+
+        <div class="form-group">
+          <label for="stylePreset">默认 Word 排版模板</label>
+          <select id="stylePreset">
+            <option value="gemini">Gemini 现代报告（推荐）</option>
+            <option value="academic">学术论文风格</option>
+            <option value="business">经典商务风格</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fontFamily">全文统一字体</label>
+          <select id="fontFamily">
+            <option value="yahei">微软雅黑（统一中英文，推荐）</option>
+            <option value="dengxian">等线（Word 现代默认）</option>
+            <option value="songti">宋体 + Times New Roman（学术/公文）</option>
+            <option value="fangsong">仿宋 + Times New Roman</option>
+            <option value="kaiti">楷体 + Times New Roman</option>
+            <option value="auto">跟随排版风格默认</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="lineSpacingMode">全文统一行距</label>
+          <select id="lineSpacingMode">
+            <option value="compact">紧凑（约 1.25 倍行距）</option>
+            <option value="normal">标准（约 1.5 倍行距，贴合 Gemini，推荐）</option>
+            <option value="relaxed">宽松（约 1.75 倍行距）</option>
+          </select>
+        </div>
+
+        <div class="section-label">Deep Research 与 Gemini</div>
+        <label class="toggle-item">
+          <input type="checkbox" id="showQuickExportButton" checked>
+          <div>
+            <div class="toggle-title">在报告顶部显示「导出 Word」直达按钮</div>
+            <div class="toggle-hint">跳过卡顿的原生导出下拉菜单，一键直出 .docx</div>
+          </div>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="includeReferences" checked>
+          <div>
+            <div class="toggle-title">导出 Deep Research 参考来源与文内跳转引用</div>
+            <div class="toggle-hint">文内上标 [1] 可在 Word 中点击直接跳转至文末参考来源</div>
+          </div>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="includeUnusedReferences">
+          <div>
+            <div class="toggle-title">同时导出「已查阅但未使用的来源」</div>
+          </div>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="appendChatUrl">
+          <div>
+            <div class="toggle-title">在文档末尾附上 Gemini 对话链接</div>
+          </div>
+        </label>
+
+        <div class="section-label">Word 文档格式化</div>
+        <div class="checkbox-grid">
+          <label class="check-chip"><input type="checkbox" id="showPageNumbers" checked><span>页脚显示页码</span></label>
+          <label class="check-chip"><input type="checkbox" id="stripHorizontalRules"><span>去除分割线</span></label>
+          <label class="check-chip"><input type="checkbox" id="stripEmoji"><span>去除 Emoji</span></label>
+          <label class="check-chip"><input type="checkbox" id="preserveLineBreaks"><span>单换行转硬换行</span></label>
+          <label class="check-chip"><input type="checkbox" id="plainTextNumbering"><span>禁用列表自动编号</span></label>
+        </div>
+
+        <div class="form-group compact">
+          <label for="historyScrollSeconds">加载历史对话等待超时（秒）</label>
+          <input type="number" id="historyScrollSeconds" min="3" max="10" step="1" value="4">
+        </div>
+      </section>
+
+      <!-- Tab 3: Manual Markdown -> Word -->
+      <section class="tab-panel" id="manual-tab">
+        <h2>手动 Markdown 转 Word</h2>
+        <p class="desc">粘贴任意 Markdown（支持表格、代码块、$LaTeX$ 公式、引用链接），本地直接生成 .docx。</p>
+
+        <div class="form-group">
+          <label for="manualTitle">文档标题 / 文件名（可选）</label>
+          <input type="text" id="manualTitle" placeholder="例如：行业研究报告">
+        </div>
+
+        <div class="form-group">
+          <label for="markdownInput">Markdown 内容</label>
+          <textarea id="markdownInput" rows="9" placeholder="在此粘贴 Markdown 文本，支持 $$公式$$ 和表格..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnManualConvert" class="btn btn-primary">本地转换为 Word (.docx)</button>
+          <button id="btnManualClear" class="btn btn-secondary">清空</button>
+        </div>
+        <div class="inline-status" id="manualStatus"></div>
+      </section>
+
+      <!-- Tab 4: Formula Copy -->
+      <section class="tab-panel" id="formula-tab">
+        <h2>公式点击复制设置</h2>
+        <p class="desc">在 Gemini 页面直接点击任意数学公式即可复制到剪贴板。</p>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="mathClickToCopy" checked>
+          <div>
+            <div class="toggle-title">启用点击公式快速复制</div>
+            <div class="toggle-hint">鼠标悬停公式会高亮，点击即可一键复制</div>
+          </div>
+        </label>
+
+        <div class="form-group">
+          <label>公式复制格式</label>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="mathCopyMode" value="mathml" checked>
+              <div>
+                <div class="radio-title">MathML（推荐 Word）</div>
+                <div class="radio-hint">粘贴到 Microsoft Word 自动变为可编辑原生公式</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="mathCopyMode" value="latex">
+              <div>
+                <div class="radio-title">纯 LaTeX 代码</div>
+                <div class="radio-hint">适合 Overleaf、WPS 公式编辑器、MathType</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="mathCopyMode" value="dollarLatex">
+              <div>
+                <div class="radio-title">Markdown ($$...$$)</div>
+                <div class="radio-hint">适合 Obsidian、Notion、飞书、Typora</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="save-toast" id="saveToast">设置已保存</div>
+  <script src="popup.js"></script>
+</body>
+</html>

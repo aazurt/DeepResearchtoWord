@@ -1,0 +1,296 @@
+/* DeepResearchtoWord Styles for Gemini UI (Light & Dark Mode) */
+
+/* Direct One-Click "导出 Word" & "导出 MD" Pill Group in Deep Research / Canvas Toolbar */
+.drw-quick-export-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 6px;
+}
+
+.drw-quick-export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  font-family: "Google Sans", "Microsoft YaHei", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+
+.drw-quick-export-btn--word {
+  border: 1px solid rgba(26, 115, 232, 0.38);
+  background: rgba(26, 115, 232, 0.11);
+  color: #1a73e8;
+}
+
+.drw-quick-export-btn--word:hover {
+  background: rgba(26, 115, 232, 0.2);
+  border-color: rgba(26, 115, 232, 0.6);
+}
+
+.drw-quick-export-btn--md {
+  border: 1px solid rgba(95, 99, 104, 0.35);
+  background: rgba(95, 99, 104, 0.08);
+  color: #3c4043;
+}
+
+.drw-quick-export-btn--md:hover {
+  background: rgba(95, 99, 104, 0.16);
+  border-color: rgba(95, 99, 104, 0.55);
+}
+
+.drw-quick-export-btn:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-color-scheme: dark) {
+  .drw-quick-export-btn--word {
+    background: rgba(138, 180, 248, 0.14);
+    border-color: rgba(138, 180, 248, 0.4);
+    color: #8ab4f8;
+  }
+  .drw-quick-export-btn--word:hover {
+    background: rgba(138, 180, 248, 0.24);
+  }
+  .drw-quick-export-btn--md {
+    background: rgba(232, 234, 237, 0.1);
+    border-color: rgba(232, 234, 237, 0.3);
+    color: #e8eaed;
+  }
+  .drw-quick-export-btn--md:hover {
+    background: rgba(232, 234, 237, 0.18);
+  }
+}
+
+body.dark-theme .drw-quick-export-btn--word {
+  background: rgba(138, 180, 248, 0.14);
+  border-color: rgba(138, 180, 248, 0.4);
+  color: #8ab4f8;
+}
+
+body.dark-theme .drw-quick-export-btn--md {
+  background: rgba(232, 234, 237, 0.1);
+  border-color: rgba(232, 234, 237, 0.3);
+  color: #e8eaed;
+}
+
+/* Single-message action bar Word + MD icon group */
+.drw-msg-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.drw-icon-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gem-sys-color--on-surface-variant, #444746);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.drw-icon-btn:hover {
+  background-color: var(--mat-option-hover-state-layer-color, rgba(68, 71, 70, 0.08));
+  color: #1a73e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .drw-icon-btn {
+    color: var(--gem-sys-color--on-surface-variant, #c4c7c5);
+  }
+  .drw-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #8ab4f8;
+  }
+}
+
+/* Tooltip */
+.drw-tooltip-panel {
+  position: absolute;
+  z-index: 2147483646;
+  pointer-events: none;
+}
+
+.drw-tooltip-surface {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: "Google Sans", "Microsoft YaHei", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  .drw-tooltip-surface {
+    background-color: #e6e6e6;
+    color: #111111;
+  }
+}
+
+/* Gemini Share Page Buttons */
+.drw-share-export-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 8px;
+}
+
+.drw-share-export-button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--gem-sys-color--outline-variant, #c4c7c5);
+  border-radius: 18px;
+  background: var(--gem-sys-color--surface-container-low, #f8fafd);
+  color: var(--gem-sys-color--on-surface, #1f1f1f);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Google Sans", "Microsoft YaHei", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease;
+}
+
+.drw-share-export-button:hover {
+  background: rgba(26, 115, 232, 0.1);
+  border-color: #1a73e8;
+  color: #1a73e8;
+}
+
+/* Math click-to-copy hover highlight */
+.math-inline[data-drw-math-bound="true"],
+.math-block[data-drw-math-bound="true"] {
+  border-radius: 6px;
+  transition: background-color 0.16s ease;
+}
+
+.math-inline[data-drw-math-bound="true"]:hover,
+.math-block[data-drw-math-bound="true"]:hover {
+  background-color: rgba(26, 115, 232, 0.09);
+}
+
+/* Interactive Turn Selection Mode */
+.drw-selection-mode .drw-gemini-turn {
+  cursor: pointer;
+  position: relative;
+  padding-left: 48px !important;
+  display: block;
+  border-radius: 12px;
+  transition: background-color 0.18s ease;
+}
+
+.drw-selection-mode .drw-gemini-turn:hover {
+  background-color: rgba(26, 115, 232, 0.06);
+}
+
+.drw-selection-mode .drw-gemini-turn.is-selected {
+  background-color: rgba(26, 115, 232, 0.12);
+}
+
+.drw-turn-checkbox-wrap {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.drw-turn-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #1a73e8;
+  cursor: pointer;
+}
+
+.drw-selection-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483640;
+  background: var(--gem-sys-color--surface-container, #ffffff);
+  color: var(--gem-sys-color--on-surface, #1f1f1f);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  border-radius: 28px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+  font-family: "Google Sans", "Microsoft YaHei", Roboto, sans-serif;
+}
+
+.drw-bar-count,
+.drw-bar-loading {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 8px;
+}
+
+.drw-bar-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.drw-bar-btn--primary {
+  background: #1a73e8;
+  color: #ffffff;
+}
+
+.drw-bar-btn--primary:hover {
+  background: #1557b0;
+}
+
+.drw-bar-btn--primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.drw-bar-btn--secondary {
+  background: transparent;
+  color: inherit;
+  border-color: rgba(128, 128, 128, 0.35);
+}
+
+.drw-bar-btn--secondary.is-active {
+  background: rgba(26, 115, 232, 0.14);
+  border-color: rgba(26, 115, 232, 0.35);
+  color: #1a73e8;
+}
