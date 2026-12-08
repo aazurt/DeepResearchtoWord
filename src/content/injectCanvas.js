@@ -269,7 +269,7 @@ function injectQuickDirectExportButtons() {
     const wordBtn = document.createElement('button');
     wordBtn.type = 'button';
     wordBtn.className = 'drw-quick-export-btn drw-quick-export-btn--word';
-    wordBtn.title = t('toolbarWordHint', undefined, '一键本地导出为 Word（无需 Google Docs，零延迟）');
+    wordBtn.title = t('toolbarWordHint', undefined, '一键本地导出为 Word (.docx)');
     wordBtn.innerHTML = `${WORD_SVG}<span>${t('toolbarWordLabel', undefined, '导出 Word')}</span>`;
     wordBtn.addEventListener('click', async (e) => {
       e.stopPropagation();

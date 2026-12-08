@@ -3,7 +3,7 @@
   "appDescription": { "message": "100% 本地免费一键将 Gemini Deep Research 报告与对话按原样排版导出为 Word (.docx) 与 Markdown，支持原生 Word 公式、表格与引用来源。" },
   "btnExportWord": { "message": "保存为 Word" },
   "toolbarWordLabel": { "message": "导出 Word" },
-  "toolbarWordHint": { "message": "一键本地导出为 Word（无需 Google Docs，零延迟）" },
+  "toolbarWordHint": { "message": "一键本地导出为 Word (.docx)" },
   "toolbarMdLabel": { "message": "导出 MD" },
   "toolbarMdHint": { "message": "一键本地导出为 Markdown (.md)" },
   "pickerConfirmWord": { "message": "导出 Word" },
