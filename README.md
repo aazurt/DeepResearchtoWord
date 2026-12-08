@@ -15,11 +15,9 @@
 
 ---
 
-## ✨ 为什么做 DeepResearchtoWord？
+## ✨ 核心特性
 
-Gemini Deep Research 能生成极具深度的长篇研究报告，但官方自带的「导出到 Google Docs」经常面临**响应慢、排版走样、公式错乱、交互式图表丢失**等问题；而市面上许多转换工具又需要上传文档到远程服务器或付费配置 API Key。
-
-**DeepResearchtoWord** 在浏览器本地直接将 Gemini 实时渲染的 DOM 编译为原生 OOXML (`.docx`)，做到**零外发、零费用、零延迟、所见即所得**：
+**DeepResearchtoWord** 在浏览器本地直接将 Gemini 实时渲染的 DOM 编译为原生 OOXML (`.docx`)，实现**所见即所得**的高保真导出：
 
 - 🔒 **100% 本地离线生成**：不依赖任何外部后端或 API Key，文档内容永远不会离开你的电脑。
 - 📊 **独家攻克交互式图表导出**：自动等待 Gemini Deep Research 懒加载的 `<web-preview>` 跨源交互图表展开并高清截取，支持超长信息图自动多段滚动与无缝拼接，彻底告别空白与占位符。
