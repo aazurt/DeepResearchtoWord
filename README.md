@@ -56,7 +56,15 @@ Gemini Deep Research 能生成极具深度的长篇研究报告，但官方自�
 
 ## 📦 安装指南
 
-### 方式一：从源码构建安装（推荐）
+### 方式一：下载 Release 压缩包直接安装（最简单，无需 Node.js）
+
+1. 前往 [Releases 页面](https://github.com/aazurt/DeepResearchtoWord/releases/latest) 下载 `DeepResearchtoWord-v1.0.0.zip` 并解压到一个固定文件夹；
+2. 在 Chrome 地址栏打开 `chrome://extensions/`；
+3. 开启右上角的 **「开发者模式」**；
+4. 点击左上角 **「加载已解压的扩展程序」**，选择刚刚解压出来的文件夹；
+5. 刷新已打开的 [gemini.google.com](https://gemini.google.com/) 页面即可使用！
+
+### 方式二：从源码自行构建
 
 需要 Node.js 18+ 环境：
 
@@ -67,13 +75,7 @@ npm install
 npm run build
 ```
 
-构建完成后，将生成的 `dist/` 目录加载到 Chrome：
-
-1. 在 Chrome 地址栏打开 `chrome://extensions/`
-2. 开启右上角的 **「开发者模式」**
-3. 点击左上角 **「加载已解压的扩展程序」**
-4. 选择本项目生成的 **`dist`** 文件夹
-5. 刷新已打开的 [gemini.google.com](https://gemini.google.com/) 标签页，即可看到顶部 **「导出 Word」「导出 MD」** 按钮！
+构建完成后，在 `chrome://extensions/` 开启「开发者模式」并选择生成的 **`dist`** 文件夹加载即可。
 
 > 💡 **小提示**：导出包含多张 `<web-preview>` 交互式图表的 Deep Research 报告时，页面会自动短暂滚动以唤醒懒加载图表并完成高清拼接，结束后自动恢复你原本的阅读位置，期间请勿切换标签页。
 
